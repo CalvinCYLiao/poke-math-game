@@ -1,0 +1,1624 @@
+/* ==========================================================================
+   POKEMON MULTIPLICATION SPEED BATTLE - STYLE.CSS
+   --------------------------------------------------------------------------
+   A premium Cyberpunk Pokemon Battle Arena layout with tactile handheld
+   console styling, glowing neon elements, and high-energy micro-animations.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700;900&display=swap');
+
+:root {
+  /* HSL Color System */
+  --bg-gradient: radial-gradient(circle at 50% 50%, hsl(220, 45%, 8%) 0%, hsl(230, 40%, 4%) 100%);
+  --panel-bg: hsla(225, 30%, 12%, 0.6);
+  --panel-border: hsla(225, 30%, 55%, 0.2);
+  --panel-border-glow: hsla(225, 80%, 60%, 0.15);
+  
+  --text-primary: hsl(0, 0%, 98%);
+  --text-muted: hsl(225, 20%, 75%);
+  --text-dark: hsl(225, 40%, 12%);
+  
+  /* Pokemon Type Colors */
+  --type-electric: hsl(48, 100%, 50%);       /* Pikachu Yellow */
+  --type-electric-glow: hsla(48, 100%, 50%, 0.45);
+  --type-fire: hsl(15, 95%, 55%);            /* Charmander Orange */
+  --type-fire-glow: hsla(15, 95%, 55%, 0.45);
+  --type-water: hsl(200, 100%, 50%);         /* Squirtle Blue */
+  --type-water-glow: hsla(200, 100%, 50%, 0.45);
+  --type-grass: hsl(142, 76%, 45%);          /* Bulbasaur Green */
+  --type-grass-glow: hsla(142, 76%, 45%, 0.45);
+  
+  /* Pokeball Red/White */
+  --poke-red: hsl(355, 85%, 50%);
+  --poke-red-glow: hsla(355, 85%, 50%, 0.5);
+  
+  /* Status Colors */
+  --color-success: hsl(145, 85%, 45%);
+  --color-danger: hsl(355, 90%, 55%);
+  
+  /* Shadows & Blurs */
+  --glass-blur: blur(20px);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+  
+  /* Typography */
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-main: 'Outfit', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  
+  /* Borders */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+/* ==========================================================================
+   1. RESET & BASE LAYOUT
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main {
+  width: 100%;
+  max-width: 880px;
+  padding: 15px;
+  z-index: 1;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* ==========================================================================
+   2. GLASSMORPHISM & POKEMON ACCENTS
+   -------------------------------------------------------------------------- */
+.glass-card {
+  background: var(--panel-bg);
+  border: 2px solid var(--panel-border);
+  box-shadow: var(--shadow-lg), inset 0 1px 2px rgba(255, 255, 255, 0.05);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  padding: 25px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  border-color: hsla(225, 50%, 60%, 0.4);
+  box-shadow: var(--shadow-lg), 0 0 25px var(--panel-border-glow);
+}
+
+/* Pokéball themed button */
+.btn-poke {
+  background: linear-gradient(135deg, var(--poke-red) 0%, hsl(340, 80%, 40%) 100%);
+  color: var(--text-primary);
+  border: 2px solid hsl(355, 100%, 75%);
+  border-radius: var(--radius-md);
+  padding: 12px 28px;
+  font-family: var(--font-main);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 15px var(--poke-red-glow);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  outline: none;
+}
+
+.btn-poke:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px var(--poke-red), 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.btn-poke:active {
+  transform: translateY(-1px);
+}
+
+.btn-poke.secondary {
+  background: hsla(225, 30%, 20%, 0.5);
+  border: 2px solid var(--panel-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-poke.secondary:hover {
+  background: hsla(225, 30%, 30%, 0.8);
+  border-color: var(--type-water);
+  box-shadow: 0 0 15px var(--type-water-glow);
+}
+
+/* ==========================================================================
+   3. HEADERS & TITLE
+   -------------------------------------------------------------------------- */
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.game-title {
+  font-size: clamp(1.4rem, 6vw, 2.3rem);
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(to right, var(--type-electric), var(--poke-red), var(--type-water));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  animation: titlePulse 2.5s ease-in-out infinite;
+}
+
+.game-subtitle {
+  color: var(--text-muted);
+  font-size: clamp(0.78rem, 2.2vw, 0.95rem);
+  margin-top: 4px;
+}
+
+.view-container {
+  display: none;
+  animation: viewFadeIn 0.4s ease forwards;
+}
+
+.view-container.active {
+  display: block;
+}
+
+/* ==========================================================================
+   4. STARTER SELECTOR MAP
+   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   4. STARTER SELECTOR SPLIT-PANE DASHBOARD
+   -------------------------------------------------------------------------- */
+.starter-split-pane {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 768px) {
+  .starter-split-pane {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+/* Pane Subtitles */
+.pane-subtitle {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Left Sidebar styling */
+.starter-sidebar {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+/* Custom Scrollbar for sidebar list */
+.starter-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+.starter-sidebar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-sm);
+}
+.starter-sidebar::-webkit-scrollbar-thumb {
+  background: var(--panel-border);
+  border-radius: var(--radius-sm);
+}
+
+.starter-compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Compact list item button style */
+.starter-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.starter-list-item:hover {
+  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.starter-list-item .item-left-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.starter-list-item .item-avatar {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.starter-list-item .item-avatar svg,
+.starter-list-item .item-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.starter-list-item .item-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.starter-list-item .item-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.starter-list-item .item-type-tag {
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 0px 4px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+/* Micro badges for types in list items */
+.item-type-tag.electric { background: hsla(48, 100%, 50%, 0.15); color: var(--type-electric); border: 1px solid var(--type-electric-glow); }
+.item-type-tag.fire     { background: hsla(15, 95%, 55%, 0.15); color: var(--type-fire); border: 1px solid var(--type-fire-glow); }
+.item-type-tag.water    { background: hsla(200, 100%, 50%, 0.15); color: var(--type-water); border: 1px solid var(--type-water-glow); }
+.item-type-tag.grass    { background: hsla(142, 76%, 45%, 0.15); color: var(--type-grass); border: 1px solid var(--type-grass-glow); }
+.item-type-tag.normal   { background: rgba(255, 255, 255, 0.08); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.15); }
+
+.starter-list-item .item-level {
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* Active styles with glowing type outlines */
+.starter-list-item.active {
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 800;
+}
+
+.starter-list-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+}
+
+.starter-list-item.active.electric { border-color: var(--type-electric) !important; box-shadow: 0 0 10px var(--type-electric-glow); }
+.starter-list-item.active.electric::before { background: var(--type-electric); }
+
+.starter-list-item.active.fire { border-color: var(--type-fire) !important; box-shadow: 0 0 10px var(--type-fire-glow); }
+.starter-list-item.active.fire::before { background: var(--type-fire); }
+
+.starter-list-item.active.water { border-color: var(--type-water) !important; box-shadow: 0 0 10px var(--type-water-glow); }
+.starter-list-item.active.water::before { background: var(--type-water); }
+
+.starter-list-item.active.grass { border-color: var(--type-grass) !important; box-shadow: 0 0 10px var(--type-grass-glow); }
+.starter-list-item.active.grass::before { background: var(--type-grass); }
+
+.starter-list-item.active.normal { border-color: #cbd5e1 !important; box-shadow: 0 0 10px rgba(255, 255, 255, 0.18); }
+.starter-list-item.active.normal::before { background: #cbd5e1; }
+
+
+/* Right Starter Detail Panel styling */
+.starter-detail-panel {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  min-height: 420px;
+}
+
+/* Floating animation for Detail SVG */
+.detail-pokemon-model {
+  width: clamp(80px, 14vw, 110px);
+  height: clamp(80px, 14vw, 110px);
+  margin: 5px auto 10px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+  animation: detailsFloat 3.5s infinite ease-in-out;
+}
+
+@keyframes detailsFloat {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.detail-pokemon-model svg,
+.detail-pokemon-model img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.detail-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.detail-name-lv {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.detail-name {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: white;
+}
+
+.detail-level {
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.detail-type-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-type-badge.type-electric { background: hsla(48, 100%, 50%, 0.15); color: var(--type-electric); border: 1px solid var(--type-electric-glow); }
+.detail-type-badge.type-fire     { background: hsla(15, 95%, 55%, 0.15); color: var(--type-fire); border: 1px solid var(--type-fire-glow); }
+.detail-type-badge.type-water    { background: hsla(200, 100%, 50%, 0.15); color: var(--type-water); border: 1px solid var(--type-water-glow); }
+.detail-type-badge.type-grass    { background: hsla(142, 76%, 45%, 0.15); color: var(--type-grass); border: 1px solid var(--type-grass-glow); }
+.detail-type-badge.type-normal   { background: rgba(255, 255, 255, 0.08); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.15); }
+
+/* Experience and Bars in detail card */
+.detail-bar-container {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* Stats parameters matrix grid */
+.detail-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat-box {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.stat-lbl {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.stat-val {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* Colors for specific stats */
+.text-cyan   { color: var(--type-water); }
+.text-yellow { color: var(--type-electric); }
+.text-green  { color: var(--type-grass); }
+.text-red    { color: var(--poke-red); }
+
+.detail-ability-section {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin-bottom: 15px;
+}
+
+.ability-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 2px;
+}
+
+.ability-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Huge glowing core action play button */
+.main-battle-btn {
+  width: 100%;
+  font-size: 1.05rem;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  margin-top: auto;
+  letter-spacing: 1px;
+  animation: pulseBattleGlow 2s infinite;
+}
+
+@keyframes pulseBattleGlow {
+  0% { box-shadow: 0 0 10px var(--poke-red-glow); }
+  50% { box-shadow: 0 0 20px var(--poke-red), 0 0 10px var(--poke-red-glow); }
+  100% { box-shadow: 0 0 10px var(--poke-red-glow); }
+}
+
+.detail-empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: auto;
+}
+
+
+/* ==========================================================================
+   4A. SLEEK SYSTEM HANDHELD NAVIGATION CONSOLE BAR
+   -------------------------------------------------------------------------- */
+.handheld-navigation-console {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .handheld-navigation-console {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
+.nav-console-btn {
+  background: hsla(225, 30%, 12%, 0.4);
+  border: 1px solid var(--panel-border);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 8px 6px;
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.nav-console-btn:hover {
+  transform: translateY(-2px);
+  background: hsla(225, 30%, 20%, 0.6);
+}
+
+.nav-console-btn:active {
+  transform: translateY(0);
+}
+
+.nav-console-btn.dex:hover          { border-color: var(--type-electric); box-shadow: 0 0 10px var(--type-electric-glow); }
+.nav-console-btn.achievements:hover { border-color: var(--poke-red); box-shadow: 0 0 10px var(--poke-red-glow); }
+.nav-console-btn.stats:hover        { border-color: var(--type-water); box-shadow: 0 0 10px var(--type-water-glow); }
+.nav-console-btn.audio:hover        { border-color: var(--type-grass); box-shadow: 0 0 10px var(--type-grass-glow); }
+
+
+/* ==========================================================================
+   5. COMBAT ARENA (對戰區)
+   -------------------------------------------------------------------------- */
+.arena-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  border: 1px solid var(--panel-border);
+}
+
+.arena-hud-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hud-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hud-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.hud-value.glow-cyan {
+  color: var(--type-water);
+  text-shadow: 0 0 8px var(--type-water-glow);
+}
+
+/* Combatant Profile grids */
+.pokemon-battleground {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-bottom: 25px;
+  min-height: 230px;
+}
+
+@media (max-width: 600px) {
+  .pokemon-battleground {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    min-height: auto;
+  }
+}
+
+.fighter-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: hsla(225, 30%, 8%, 0.4);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  padding: clamp(10px, 2vw, 15px);
+  position: relative;
+}
+
+.fighter-avatar-box {
+  width: clamp(75px, 14vw, 120px);
+  height: clamp(75px, 14vw, 120px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+}
+
+.fighter-avatar-box svg,
+.fighter-avatar-box img {
+  width: 100%;
+  height: 100%;
+  transition: all 0.3s ease;
+  object-fit: contain;
+}
+
+.fighter-stats-box {
+  width: 100%;
+  margin-top: clamp(6px, 1.5vh, 10px);
+}
+
+.fighter-name-tag {
+  font-weight: 800;
+  font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+/* EXP and HP Bars */
+.bar-container {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.bar-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(0.68rem, 1.8vw, 0.78rem);
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.bar-bg {
+  width: 100%;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bar-fill.hp {
+  background: linear-gradient(to right, hsl(140, 85%, 45%), hsl(145, 100%, 50%));
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.3);
+}
+
+.bar-fill.exp {
+  background: linear-gradient(to right, var(--type-electric), hsl(45, 100%, 65%));
+  box-shadow: 0 0 8px var(--type-electric-glow);
+}
+
+.bar-fill.time-shrink {
+  background: linear-gradient(to right, var(--poke-red), hsl(355, 100%, 65%));
+  box-shadow: 0 0 8px var(--poke-red-glow);
+}
+
+/* Active Combat Animations */
+.anim-idle-float {
+  animation: bounceFloat 3s infinite ease-in-out;
+}
+
+.anim-hit {
+  animation: battleHurt 0.4s ease-out;
+}
+
+.anim-attack-right {
+  animation: strikeRight 0.5s ease-in-out;
+}
+
+.anim-attack-left {
+  animation: strikeLeft 0.5s ease-in-out;
+}
+
+.evolving-flash {
+  animation: evolutionGlow 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ==========================================================================
+   6. SPEED TICKER & QUESTION BOX
+   -------------------------------------------------------------------------- */
+/* Dynamic shrink bar for speed answering */
+.speed-bar-wrapper {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.question-card {
+  text-align: center;
+  padding: clamp(15px, 3vh, 25px) 15px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px dashed var(--panel-border);
+  border-radius: var(--radius-md);
+  margin-bottom: clamp(15px, 3vh, 25px);
+  position: relative;
+}
+
+.combo-floater {
+  position: absolute;
+  top: clamp(6px, 1.5vh, 10px);
+  right: 15px;
+  font-weight: 900;
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  color: var(--type-electric);
+  text-shadow: 0 0 8px var(--type-electric-glow);
+  animation: scaleFloat 1.5s infinite ease-in-out;
+}
+
+.question-text {
+  font-size: clamp(2rem, 9.5vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 12px);
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--text-primary) 0%, hsl(225, 20%, 80%) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.operator {
+  color: var(--poke-red);
+  text-shadow: 0 0 10px var(--poke-red-glow);
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(8px, 2vw, 12px);
+  margin-bottom: clamp(10px, 2.5vh, 15px);
+}
+
+.btn-answer {
+  background: hsla(225, 30%, 20%, 0.4);
+  border: 2px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  padding: clamp(10px, 2.2vh, 16px);
+  font-size: clamp(1.2rem, 4.8vw, 1.6rem);
+  font-weight: 800;
+  font-family: var(--font-main);
+  color: var(--text-primary);
+  cursor: pointer;
+  backdrop-filter: var(--glass-blur);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-answer:hover {
+  background: hsla(225, 30%, 30%, 0.6);
+  border-color: var(--type-water);
+  box-shadow: 0 0 20px var(--type-water-glow);
+  transform: translateY(-2px);
+}
+
+.btn-answer:active {
+  transform: translateY(1px);
+}
+
+.btn-answer.correct {
+  background: linear-gradient(135deg, hsl(142, 80%, 30%) 0%, var(--color-success) 100%) !important;
+  border-color: var(--color-success) !important;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.4) !important;
+}
+
+.btn-answer.incorrect {
+  background: linear-gradient(135deg, hsl(355, 80%, 30%) 0%, var(--color-danger) 100%) !important;
+  border-color: var(--color-danger) !important;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.4) !important;
+}
+
+/* ==========================================================================
+   7. POKEDEX (寶可夢圖鑑)
+   -------------------------------------------------------------------------- */
+.pokedex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.dex-card {
+  background: hsla(225, 30%, 8%, 0.5);
+  border: 2px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  filter: grayscale(100%) opacity(0.4);
+}
+
+.dex-card.captured {
+  filter: none;
+  background: hsla(225, 30%, 15%, 0.5);
+  border-color: var(--type-electric-glow);
+}
+
+.dex-card.captured:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--type-electric-glow);
+  border-color: var(--type-electric);
+}
+
+.dex-num {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.dex-card.captured .dex-num {
+  color: var(--type-electric);
+}
+
+.dex-avatar {
+  width: 70px;
+  height: 70px;
+}
+
+.dex-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dex-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ==========================================================================
+   8. EVOLUTION CEREMONY OVERLAY
+   -------------------------------------------------------------------------- */
+.evolution-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(4, 8, 20, 0.95);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.evolution-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.evolution-screen {
+  width: 250px;
+  height: 250px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.evo-pokemon-container {
+  width: 180px;
+  height: 180px;
+}
+
+.evo-pokemon-container svg {
+  width: 100%;
+  height: 100%;
+}
+
+.evolution-text {
+  font-family: var(--font-pixel);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--type-electric);
+  text-shadow: 0 0 10px var(--type-electric-glow);
+  text-align: center;
+  max-width: 500px;
+}
+
+/* Pokéball animation shaker overlay during capture success */
+.pokeball-capture-holder {
+  width: 100px;
+  height: 100px;
+  position: absolute;
+  z-index: 50;
+  animation: pokeballWobble 1.5s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+  display: none;
+}
+
+/* ==========================================================================
+   9. ANIME KEYFRAMES
+   -------------------------------------------------------------------------- */
+@keyframes titlePulse {
+  0% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.02); filter: brightness(1.2); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes scaleFloat {
+  0% { transform: scale(1) rotate(-3deg); }
+  50% { transform: scale(1.15) rotate(3deg); }
+  100% { transform: scale(1) rotate(-3deg); }
+}
+
+@keyframes battleHurt {
+  0% { transform: scale(1); filter: invert(0) brightness(1); }
+  25% { transform: scale(0.9) skewX(-6deg); filter: invert(0.8) brightness(2) drop-shadow(0 0 15px red); }
+  50% { transform: scale(1.05) skewX(6deg); }
+  75% { transform: scale(0.95); }
+  100% { transform: scale(1); filter: invert(0) brightness(1); }
+}
+
+@keyframes strikeRight {
+  0% { transform: translateX(0); }
+  35% { transform: translateX(-15px) scale(0.95); }
+  55% { transform: translateX(65px) scale(1.1); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes strikeLeft {
+  0% { transform: translateX(0); }
+  35% { transform: translateX(15px) scale(0.95); }
+  55% { transform: translateX(-65px) scale(1.1); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes evolutionGlow {
+  0% { transform: scale(1); filter: brightness(1); }
+  30% { transform: scale(0.8) rotate(5deg); filter: brightness(3) contrast(2) drop-shadow(0 0 20px #fff); }
+  60% { transform: scale(1.4) rotate(-5deg); filter: brightness(8) drop-shadow(0 0 40px var(--type-electric)); }
+  85% { transform: scale(0.9); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes pokeballWobble {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-8px, 0) rotate(-15deg); }
+  30% { transform: translate(6px, 0) rotate(12deg); }
+  45% { transform: translate(-4px, 0) rotate(-8deg); }
+  60% { transform: translate(2px, 0) rotate(4deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* Float damage indicator animations */
+.floating-text-dmg {
+  position: absolute;
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-shadow: 0 0 6px rgba(0,0,0,0.8);
+  pointer-events: none;
+  animation: floatText 0.8s ease-out forwards;
+  z-index: 100;
+}
+
+@keyframes floatText {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  25% { opacity: 1; transform: translateY(-20px) scale(1.25); }
+  80% { opacity: 1; transform: translateY(-40px) scale(1); }
+  100% { opacity: 0; transform: translateY(-55px) scale(0.8); }
+}
+
+/* ==========================================================================
+   10. BACKGROUND CANVAS OVERLAY
+   -------------------------------------------------------------------------- */
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ==========================================================================
+   11. POKEMON DIFFICULTY SPEED TIER BADGES
+   -------------------------------------------------------------------------- */
+.tier-badge {
+  font-size: 0.55rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.tier-badge.tier-novice {
+  background: hsla(142, 76%, 45%, 0.15);
+  border: 1px solid var(--type-grass);
+  color: var(--type-grass);
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.2);
+}
+.tier-badge.tier-trainer {
+  background: hsla(48, 100%, 50%, 0.15);
+  border: 1px solid var(--type-electric);
+  color: var(--type-electric);
+  box-shadow: 0 0 8px rgba(255, 200, 0, 0.2);
+}
+.tier-badge.tier-master {
+  background: hsla(355, 85%, 50%, 0.15);
+  border: 1px solid var(--poke-red);
+  color: var(--poke-red);
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.2);
+}
+
+.tier-badge-inline {
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 800;
+  margin-left: 8px;
+  display: inline-block;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+.tier-badge-inline.tier-novice {
+  background: hsla(142, 76%, 45%, 0.2);
+  border: 1px solid var(--type-grass);
+  color: var(--type-grass);
+}
+.tier-badge-inline.tier-trainer {
+  background: hsla(48, 100%, 50%, 0.2);
+  border: 1px solid var(--type-electric);
+  color: var(--type-electric);
+}
+.tier-badge-inline.tier-master {
+  background: hsla(355, 85%, 50%, 0.2);
+  border: 1px solid var(--poke-red);
+  color: var(--poke-red);
+}
+
+/* ==========================================================================
+   12. MULTIPLICATION HEART RATE ANALYTICS TABLE
+   -------------------------------------------------------------------------- */
+.stats-overall-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+@media (max-width: 580px) {
+  .stats-overall-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+.stats-table-wrapper table tbody tr {
+  transition: background-color 0.2s ease;
+}
+.stats-table-wrapper table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.stats-table-wrapper table th {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.stats-table-wrapper table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Custom Scrollbar for stats-table-wrapper */
+.stats-table-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+.stats-table-wrapper::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-sm);
+}
+.stats-table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--panel-border);
+  border-radius: var(--radius-sm);
+}
+.stats-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: hsla(225, 30%, 55%, 0.4);
+}
+
+/* ==========================================================================
+   12b. ANALYTICS CHARTS (雷達圖 + 趨勢折線圖 + 盲區診斷)
+   ========================================================================== */
+
+.stats-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 620px) {
+  .stats-charts-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(0, 200, 255, 0.18);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 0 18px rgba(0, 200, 255, 0.06), inset 0 0 30px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,180,255,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.chart-card-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #7dd3fc;
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.chart-card-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.radar-canvas-wrapper,
+.trendline-canvas-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  background: rgba(0,0,0,0.25);
+  padding: 8px 4px 4px;
+}
+
+.radar-canvas-wrapper canvas,
+.trendline-canvas-wrapper canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.radar-legend {
+  display: flex;
+  gap: 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.radar-legend .rl-item { color: var(--text-muted); }
+.radar-legend .rl-item.green { color: #4ade80; }
+.radar-legend .rl-item.yellow { color: #fde047; }
+.radar-legend .rl-item.red { color: #f87171; }
+
+/* Weakness Diagnostic Card */
+.weakness-diagnostic-card {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(251, 146, 60, 0.25);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 0 20px rgba(251, 146, 60, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.weakness-diagnostic-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(251,146,60,0.6), transparent);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   13. PROFILE MANAGEMENT PANEL (訓練家帳號管理)
+   -------------------------------------------------------------------------- */
+.profiles-list-container {
+  scrollbar-width: thin;
+}
+
+.profiles-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+.profiles-list-container::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-sm);
+}
+.profiles-list-container::-webkit-scrollbar-thumb {
+  background: var(--panel-border);
+  border-radius: var(--radius-sm);
+}
+.profiles-list-container::-webkit-scrollbar-thumb:hover {
+  background: hsla(225, 30%, 55%, 0.4);
+}
+
+.profile-card {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.profile-card.active {
+  box-shadow: 0 0 15px var(--type-electric-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-card.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--type-electric);
+  box-shadow: 0 0 8px var(--type-electric-glow);
+}
+
+.profile-btn-delete {
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  transition: all 0.2s ease;
+}
+
+.profile-btn-delete:hover {
+  color: var(--poke-red) !important;
+  background: rgba(255, 0, 0, 0.12) !important;
+  text-shadow: 0 0 6px rgba(255,0,0,0.4);
+}
+
+#new-profile-input:focus {
+  border-color: var(--type-electric) !important;
+  box-shadow: 0 0 10px var(--type-electric-glow);
+}
+
+/* ==========================================================================
+   14. DIFFICULTY SELECTION BUTTONS (挑戰難度按鈕)
+   -------------------------------------------------------------------------- */
+.btn-diff {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--panel-border);
+  color: var(--text-muted);
+  outline: none;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-main);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.btn-diff:hover {
+  color: white;
+  transform: translateY(-1px);
+}
+
+.btn-diff.easy.active {
+  background: rgba(0, 255, 0, 0.12) !important;
+  border-color: var(--type-grass) !important;
+  color: var(--type-grass) !important;
+  box-shadow: 0 0 12px rgba(0, 255, 0, 0.3) !important;
+}
+
+.btn-diff.medium.active {
+  background: rgba(255, 200, 0, 0.12) !important;
+  border-color: var(--type-electric) !important;
+  color: var(--type-electric) !important;
+  box-shadow: 0 0 12px rgba(255, 200, 0, 0.3) !important;
+}
+
+.btn-diff.hard.active {
+  background: rgba(255, 0, 0, 0.12) !important;
+  border-color: var(--poke-red) !important;
+  color: var(--poke-red) !important;
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.3) !important;
+}
+
+.btn-diff.master.active {
+  background: rgba(147, 51, 234, 0.12) !important;
+  border-color: #c084fc !important;
+  color: #c084fc !important;
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.4) !important;
+}
+
+/* ==========================================================================
+   15. COMPANION LEVEL RANKS & GLOWS (同伴等級色彩與特級光效)
+   -------------------------------------------------------------------------- */
+.lv-label {
+  font-weight: 800;
+  font-family: var(--font-main);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.lv-rank-1 {
+  color: #ffffff;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+.lv-rank-2 {
+  color: #38bdf8; /* Cyan */
+  text-shadow: 0 0 6px rgba(56, 189, 248, 0.5);
+}
+
+.lv-rank-3 {
+  color: #c084fc; /* Purple */
+  text-shadow: 0 0 8px rgba(192, 132, 252, 0.6);
+}
+
+.lv-rank-4 {
+  color: #fbbf24; /* Gold */
+  font-weight: 900;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.8);
+  animation: gold-text-pulse 1.5s infinite ease-in-out;
+}
+
+/* EXP Bar Filling Custom Gradients */
+.lv-rank-1-bar {
+  background: linear-gradient(90deg, #94a3b8, #cbd5e1) !important;
+}
+.lv-rank-2-bar {
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8) !important;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+}
+.lv-rank-3-bar {
+  background: linear-gradient(90deg, #8b5cf6, #c084fc) !important;
+  box-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
+}
+.lv-rank-4-bar {
+  background: linear-gradient(90deg, #eab308, #fbbf24) !important;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.7);
+}
+
+/* Gold Text Pulse Keyframe */
+@keyframes gold-text-pulse {
+  0% { text-shadow: 0 0 8px rgba(251, 191, 36, 0.6); }
+  50% { text-shadow: 0 0 16px rgba(251, 191, 36, 1), 0 0 20px rgba(251, 191, 36, 0.5); }
+  100% { text-shadow: 0 0 8px rgba(251, 191, 36, 0.6); }
+}
+
+/* 4th Stage Pulsing Gold Glow Glow for SVG models */
+@keyframes gold-pulse {
+  0% {
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.8)) drop-shadow(0 0 28px rgba(251, 191, 36, 0.45));
+  }
+  100% {
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.35));
+  }
+}
+
+.rank-4-glow, .evo-final-form {
+  animation: gold-pulse 2s infinite ease-in-out !important;
+}
+
+/* Level-Up Float Banner on Result View */
+.level-up-floater {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+  color: #0b0f19;
+  font-family: var(--font-main);
+  font-weight: 900;
+  font-size: 1rem;
+  padding: 10px 24px;
+  border-radius: 50px;
+  box-shadow: 0 12px 30px rgba(251, 191, 36, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.4);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 2px solid #fff;
+  white-space: nowrap;
+}
+
+.level-up-floater.show {
+  top: 25px;
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.level-up-floater-sparkle {
+  animation: rotate-sparkle 1.5s infinite linear;
+}
+
+@keyframes rotate-sparkle {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Custom Multiplier Checkbox Labels Checked Glow State */
+.custom-chk-lbl {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease !important;
+}
+
+.custom-chk-lbl:hover {
+  border-color: hsla(48, 100%, 50%, 0.4) !important;
+  color: white !important;
+}
+
+.custom-chk-lbl:has(input:checked) {
+  border-color: var(--type-electric) !important;
+  color: white !important;
+  background: rgba(255, 200, 0, 0.15) !important;
+  box-shadow: 0 0 10px rgba(255, 200, 0, 0.25);
+}
+
+/* ==========================================================================
+   13. MULTIPLAYER LOBBY AND PVP STYLES
+   ========================================================================== */
+#multiplayer-view .glass-card {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.profile-card {
+  cursor: pointer;
+  border: 1px solid var(--panel-border);
+  transition: all 0.2s ease;
+}
+
+.profile-card.active {
+  border-color: var(--type-electric) !important;
+  background: rgba(255, 200, 0, 0.15) !important;
+  box-shadow: 0 0 12px rgba(255, 200, 0, 0.2);
+}
+
+.profile-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Pulsing red / green glowing ready status badges */
+.ready-pulse-green {
+  animation: glow-green 1.5s infinite alternate;
+}
+
+.ready-pulse-red {
+  animation: glow-red 1.5s infinite alternate;
+}
+
+@keyframes glow-green {
+  from {
+    box-shadow: 0 0 5px rgba(34, 197, 94, 0.3), inset 0 0 5px rgba(34, 197, 94, 0.3);
+    border-color: rgba(34, 197, 94, 0.4);
+  }
+  to {
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.7), inset 0 0 8px rgba(34, 197, 94, 0.5);
+    border-color: rgba(34, 197, 94, 0.9);
+  }
+}
+
+@keyframes glow-red {
+  from {
+    box-shadow: 0 0 5px rgba(239, 68, 68, 0.3), inset 0 0 5px rgba(239, 68, 68, 0.3);
+    border-color: rgba(239, 68, 68, 0.4);
+  }
+  to {
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.7), inset 0 0 8px rgba(239, 68, 68, 0.5);
+    border-color: rgba(239, 68, 68, 0.9);
+  }
+}
+
+/* Online blinky dot */
+.online-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--type-electric);
+  border-radius: 50%;
+  margin-right: 6px;
+  box-shadow: 0 0 8px var(--type-electric-glow);
+  animation: pulse-online 1s infinite alternate;
+}
+
+@keyframes pulse-online {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+/* PVP hit flash for the avatars */
+.anim-hit-pvp {
+  animation: hit-flash-pvp 0.15s repeat(3);
+}
+
+@keyframes hit-flash-pvp {
+  0%, 100% { opacity: 1; filter: invert(0); }
+  50% { opacity: 0.3; filter: invert(1) sepia(1) saturate(5) hue-rotate(320deg); }
+}
+
+
+
+
